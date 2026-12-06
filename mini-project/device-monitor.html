@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Live two-load ESP32 telemetry dashboard for the PowerGuard prototype">
+<title>Live Device Monitor | PowerGuard</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.device-wrap{max-width:1100px;margin:0 auto;padding:28px 20px 64px}
+.device-intro{display:flex;justify-content:space-between;gap:24px;align-items:end;flex-wrap:wrap;margin:20px 0 28px}
+.device-intro h1{font-size:clamp(2rem,5vw,3.5rem);margin:8px 0}
+.device-config,.device-card,.device-chart{background:#fff;border:1px solid #e1e8e1;border-radius:18px;padding:20px;margin:18px 0}
+.device-config label{display:block;font-weight:650;margin-bottom:8px}
+.device-config input{width:min(100%,560px);padding:12px;border:1px solid #cbd5cc;border-radius:9px;font:inherit}
+.device-config button{padding:12px 18px;border:0;border-radius:9px;background:#245c49;color:#fff;font-weight:700;margin-left:8px}
+.device-status{margin-top:12px;color:#52635a}
+.device-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.device-card h2{margin:0 0 12px}
+.device-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.device-metric{background:#f3f7f2;border-radius:12px;padding:14px}
+.device-metric small{display:block;color:#5c6d63;font-size:.75rem}
+.device-metric strong{display:block;font-size:1.35rem;margin-top:5px}
+.device-chart svg{width:100%;height:220px;display:block}
+.device-note{color:#66746c;font-size:.9rem;line-height:1.5}
+@media(max-width:680px){.device-grid{grid-template-columns:1fr}.device-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.device-metric{padding:10px}.device-metric strong{font-size:1.1rem}.device-config button{margin:10px 0 0}}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="brand"><span class="bolt">ϟ</span>powerguard</div>
+  <span class="tagline">E N E R G Y&nbsp; I N T E L L I G E N C E</span>
+  <nav class="nav">
+    <a href="index.html">Overview</a>
+    <a href="model-performance.html">Model performance</a>
+    <a href="data-explorer.html">Data explorer</a>
+    <a href="alerts.html">Alerts</a>
+    <a href="device-monitor.html" class="active">Live device</a>
+    <a href="documentation.html">Documentation</a>
+  </nav>
+</header>
+<div class="crumb">Workspace&nbsp;&nbsp; / &nbsp;&nbsp;<strong>Live device monitor</strong></div>
+<main class="device-wrap">
+  <div class="device-intro">
+    <div><div class="eyebrow">ESP32 · TWO INDEPENDENT DC LOADS</div><h1>Live device monitor</h1><p>View voltage, current and power reported by the PowerGuard ESP32 prototype.</p></div>
+    <span class="pill">Prototype telemetry</span>
+  </div>
+  <section class="device-config">
+    <label for="apiBase">Telemetry API base URL</label>
+    <input id="apiBase" type="url" value="http://localhost:8000" autocomplete="url">
+    <button id="connectBtn" type="button">Connect</button>
+    <div id="deviceStatus" class="device-status" role="status">Not connected. Start the local API and connect to begin.</div>
+  </section>
+  <section class="device-grid">
+    <article class="device-card">
+      <h2>Load 1 · 12 V bulb</h2>
+      <div class="device-metrics">
+        <div class="device-metric"><small>Voltage</small><strong id="l1v">— V</strong></div>
+        <div class="device-metric"><small>Current</small><strong id="l1i">— A</strong></div>
+        <div class="device-metric"><small>Power</small><strong id="l1p">— W</strong></div>
+      </div>
+    </article>
+    <article class="device-card">
+      <h2>Load 2 · Variable DC load</h2>
+      <div class="device-metrics">
+        <div class="device-metric"><small>Voltage</small><strong id="l2v">— V</strong></div>
+        <div class="device-metric"><small>Current</small><strong id="l2i">— A</strong></div>
+        <div class="device-metric"><small>Power</small><strong id="l2p">— W</strong></div>
+      </div>
+    </article>
+  </section>
+  <section class="device-chart">
+    <h2>Recent power readings</h2>
+    <svg id="powerChart" viewBox="0 0 900 220" role="img" aria-label="Recent power readings for both loads">
+      <text x="450" y="110" text-anchor="middle" fill="#66746c">Waiting for telemetry…</text>
+    </svg>
+    <p class="device-note">The chart displays the most recent samples stored by the API. A missing reading is not treated as zero. Browser access requires the dashboard and API to be reachable on the same network and the API CORS policy to permit this origin.</p>
+  </section>
+  <p class="device-note">This page is a prototype interface. It does not switch mains circuits or certify energy measurements. Do not expose the unauthenticated prototype API to the public internet.</p>
+</main>
+<footer><b>POWER GUARD</b> Made for better energy decisions.<br><br>Team T2 · AMC Engineering College</footer>
+<script src="device-monitor.js"></script>
+</body>
+</html>

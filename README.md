@@ -4,7 +4,7 @@
 
 Power Guard combines electricity-consumption analysis, forecasting and anomaly detection with a planned ESP32-based, two-load DC monitoring prototype.
 
-[Open the working website](https://power-guard-energy.vishalravi20k.chatgpt.site) · [Two-load hardware guide](docs/TWO_LOAD_HARDWARE_PROTOTYPE.md) · [Live device monitor](mini-project/device-monitor.html) · [Web guide](docs/WEB_GUIDE.md) · [Evaluation](reports/EVALUATION.md)
+[Open the working website](https://power-guard-energy.vishalravi20k.chatgpt.site) · [Project execution plan](docs/PROJECT_EXECUTION_PLAN.md) · [Two-load hardware guide](docs/TWO_LOAD_HARDWARE_PROTOTYPE.md) · [Live device monitor](mini-project/device-monitor.html) · [Web guide](docs/WEB_GUIDE.md) · [Evaluation](reports/EVALUATION.md)
 
 ## Project goals
 
